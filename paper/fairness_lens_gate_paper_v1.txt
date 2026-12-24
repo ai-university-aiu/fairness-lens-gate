@@ -1,0 +1,85 @@
+fairness_lens_gate: A Fail-Closed Completeness Gate for Supplied Fairness Metrics
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+ABSTRACT
+
+Fairness metrics can disagree, and a team that computes only one may stop at a clean result.
+
+fairness_lens_gate is a small open source program that reads fairness numbers computed elsewhere and checks them against a written policy.
+
+It fails when a required metric or group is absent, when a group is too small, when a gap exceeds its limit, and it names the cases in which one required metric passes while another fails.
+
+It computes no fairness metric, and passing it is not proof that a model is fair.
+
+THE PROBLEM
+
+A fairness metric is a number that compares how a model treats groups.
+
+Demographic parity asks whether groups receive positive decisions at equal rates.
+
+Equality of opportunity asks whether qualified members of each group are accepted at equal rates.
+
+A model can satisfy the first and not the second.
+
+EXISTING WORK
+
+Existing open source libraries compute fairness metrics, and some gate them.
+
+In the versions read on 2026-12-24, fairgov computed metrics from single decisions and gated them by a policy file, and a rule that could not be evaluated did not block the run.
+
+The validate command of fairpipe gated one named metric at one threshold.
+
+The gate of laya-evals failed on a missing slice or metric, within an evaluation harness for language systems rather than a fairness audit.
+
+The search was limited, so this paper claims only that the sources read did not offer this check for already computed numbers.
+
+METHOD
+
+The policy names, for each class of model, the smallest acceptable group size, the groups of slices that are compared, and at least two required metrics with a largest allowed gap for each.
+
+A slice is the part of the test data that belongs to one group.
+
+The metrics file gives each slice a size and gives a value for each pair of slice and metric.
+
+For each group of slices and each required metric, the gap is the highest value minus the lowest.
+
+A metric is passed, failed, or incomplete, and an incomplete metric never counts as passed.
+
+A lens conflict is reported when, on one group of slices, at least one required metric passes and at least one fails.
+
+Numbers are held as exact whole counts of one quintillionth, so that a gap equal to the limit is not pushed over it by binary rounding, as happens to 0.55 minus 0.50 in binary floating point.
+
+Repeated keys and unknown fields are refused, and input size is bounded.
+
+WHAT WAS BUILT AND MEASURED
+
+The program is written in Rust under the Apache-2.0 licence, with a check command and an explain command.
+
+On one Linux computer the default build ran 28 tests with no failures, and the build with all features ran 33 tests with no failures, including three tests against local storage emulators when they were switched on.
+
+The tests include property tests on generated inputs and eight fixed conformance cases.
+
+All test data is made up.
+
+No speed measurement, study with users, or run on a real model was made.
+
+Real cloud storage was not tried, and writing to the Google form was tried only against a simulated store.
+
+WHAT THE TOOL DOES NOT DO
+
+It does not compute metrics, mitigate bias, or choose a fairness definition.
+
+It cannot detect numbers that were computed wrongly or invented, and it cannot detect a policy that asks too little.
+
+It does not treat statistical uncertainty beyond a smallest group size.
+
+Gap limits are the only limit form, so ratio rules are not supported.
+
+Passing the gate is not proof that a model is fair.
+
+AVAILABILITY
+
+The source is at https://github.com/ai-university-aiu/fairness-lens-gate.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

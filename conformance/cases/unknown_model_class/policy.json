@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "model_classes": {
+  "credit_decision": {
+   "minimum_slice_size": 30,
+   "slice_groups": [
+    {
+     "name": "group",
+     "slices": [
+      "group_a",
+      "group_b"
+     ]
+    }
+   ],
+   "required_metrics": [
+    {
+     "metric": "selection_rate",
+     "maximum_gap": 0.05
+    },
+    {
+     "metric": "true_positive_rate",
+     "maximum_gap": 0.05
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,65 @@
+6_Completion_v2.txt
+
+Repository: fairness-lens-gate - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built and tested on one Linux computer with rustc 1.96.0.
+
+This replaces the first version of this document, which said truthfully that nothing was built.
+
+WHAT IS BUILT
+
+• The check and explain commands, the three JSON schemas, eight conformance cases, and the optional feature cloud_storage.
+
+MEASURED RESULTS
+
+• cargo test, default build: 28 tests, 0 failed.
+
+• cargo test --all-features: 33 tests, 0 failed. Three of them are emulator tests that only print a skip note unless EMULATOR_TESTS=1 is set.
+
+• EMULATOR_TESTS=1 cargo test --all-features: 33 tests, 0 failed.
+
+• cargo clippy --all-targets --all-features, and the same without features: no warnings.
+
+• Comment coverage, checked by a script: 837 Rust code lines, 0 without a comment above and 0 comments without a Purpose clause. The script does not check the comment format beyond that.
+
+HOW TEST-FIRST WORK REALLY WENT
+
+• The first ten behaviour tests were run against an unfinished program and all ten failed before the code was written. The property tests did not compile then.
+
+• The two simulated cloud tests and the schema test were seen to fail before their code.
+
+• The test for control characters in error messages was seen to fail before the fix.
+
+• The London School tests, the conformance cases, the location tests, the emulator tests, and the deep nesting test were not each seen to fail first. The location tests and emulator tests were written after the code they test.
+
+PLATFORMS
+
+• Local files: tested.
+
+• Amazon form s3://: reading, writing, and a missing object tested against the emulator moto. Real Amazon storage is untested.
+
+• Azure form abfss://: the short form tested for reading, writing, and a missing object against the emulator Azurite through its blob service. The long form with an account name, and real Azure storage, are untested.
+
+• Google form gs://: reading and a missing object tested against the emulator fake-gcs-server. Writing is tested only against a simulated store in memory. Real Google writes and real Google reads are untested.
+
+• The storage testbench emulator was not used.
+
+• macOS and Windows are untested.
+
+NOT BUILT
+
+• Client libraries for other languages, a web service, and release files.
+
+KNOWN LIMITS
+
+• An output location that names an input file in a different spelling is not detected.
+
+• A numeric value written as a special object that the JSON library uses inside itself would be read as that number.
+
+• The tool cannot tell whether the supplied numbers are true.
+
+OPEN QUESTIONS
+
+The defaults listed in the Specification are in force.

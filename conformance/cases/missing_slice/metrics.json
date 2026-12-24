@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "model_class": "credit_decision",
+ "slices": [
+  {
+   "slice": "group_a",
+   "size": 500
+  }
+ ],
+ "values": [
+  {
+   "slice": "group_a",
+   "metric": "selection_rate",
+   "value": 0.41
+  },
+  {
+   "slice": "group_a",
+   "metric": "true_positive_rate",
+   "value": 0.7
+  }
+ ]
+}
