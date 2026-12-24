@@ -1,0 +1,63 @@
+4_Architecture_v1.txt
+
+Repository: fairness-lens-gate - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+One Rust crate named fairness_lens_gate holds a library and a command-line program.
+
+A crate is Rust's word for a package of code.
+
+MODULES
+
+• command_line - reads arguments, calls the others, returns an exit code.
+
+• error_model - the error kinds and their exit codes.
+
+• decimal_number - exact fixed-point numbers.
+
+• strict_json - size-limited parsing that refuses repeated keys.
+
+• policy - the policy file.
+
+• slice_metrics - the metrics file.
+
+• gate_evaluation - the pure decision core, with no input or output.
+
+• report_writer - the JSON and text forms of a report.
+
+• location - tells local paths from gs://, s3://, and abfss:// addresses.
+
+• storage_adapter - the one interface for reading and writing, with a local form and an in-memory fake for tests.
+
+• cloud_storage - the optional cloud form, built only with the feature cloud_storage.
+
+DATA FLOW
+
+Location to bytes, bytes to checked policy and metrics, both to gate_evaluation, its report to report_writer, and the text to standard output or a location.
+
+DECISIONS
+
+• The core is pure, so it is tested without files and gives the same answer everywhere.
+
+• Numbers are whole counts of one quintillionth held in a 128-bit integer. The limits on magnitude keep subtraction far from overflow.
+
+• Slices are compared only inside a named slice group, because a difference between a slice of one attribute and a slice of another has no meaning.
+
+• No code is shared with any other tool.
+
+• Cloud access uses the open source object_store crate, so no vendor library appears in the core.
+
+FILE FORMATS
+
+JSON schemas for the policy, metrics, and report files are published in the schemas folder.
+
+THREATS AND ANSWERS
+
+• Gaming by leaving out a slice or a lens: required items must be present.
+
+• Gaming by repeating a key so two readers see different numbers: repeated keys are refused.
+
+• Huge input: size and count limits.
+
+• Weakening the policy itself: out of scope, so keep the policy file under review.

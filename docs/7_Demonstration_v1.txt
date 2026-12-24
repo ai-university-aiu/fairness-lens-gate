@@ -1,0 +1,31 @@
+7_Demonstration_v1.txt
+
+Repository: fairness-lens-gate - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+All numbers in the demonstration are made up.
+
+THE STORY
+
+A lending model is checked for two groups.
+
+The selection rate, which is the demographic parity lens, differs by 0.01 and passes a limit of 0.05.
+
+The true positive rate, which is the equality of opportunity lens, differs by 0.20 and fails the same limit.
+
+A check of the first lens alone would have looked clean.
+
+THE STEPS
+
+• Run check and see exit code 1, one exceeded gap, and one lens conflict.
+
+• Remove the true positive rate rows and run again: the lens is reported missing, not passed.
+
+• Supply a matching pair of numbers and see exit code 0, with the notice that this is not proof of fairness.
+
+• Run explain to read the same result in sentences.
+
+HOW SUCCESS IS JUDGED
+
+A newcomer can say from the output which group, which measure, and why.

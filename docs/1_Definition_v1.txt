@@ -1,0 +1,115 @@
+1_Definition_v1.txt
+
+Repository: fairness-lens-gate - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of fairness_lens_gate, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+THE ESSENCE IN ONE SENTENCE
+
+fairness_lens_gate reads fairness numbers that another program already computed, checks them against a written policy that lists every required measure and group for a class of model, and fails when anything required is absent, too small, over its limit, or when two required measures disagree.
+
+A fairness metric is a number that compares how a model treats groups of people.
+
+A lens is one required fairness metric, so called because each one looks at the same model from a different angle.
+
+A slice is the part of the test data that belongs to one group.
+
+A gate is an automatic check that passes or fails a piece of work.
+
+THE PROBLEM
+
+Different fairness metrics can contradict each other.
+
+Demographic parity asks whether groups receive positive decisions at equal rates.
+
+Equality of opportunity asks whether the qualified members of each group are accepted at equal rates.
+
+A team that computes only the first can stop at a clean result while the second shows a gap.
+
+WHAT IT IS
+
+• A small, deterministic command-line program and library written in Rust.
+
+• A completeness check: every required lens and every required slice must be present.
+
+• A limit check: the gap between the highest and lowest slice value must not exceed the maximum the policy names.
+
+• A disagreement report: one required lens passing while another fails on the same slice group is named as a lens conflict.
+
+WHAT IT IS NOT
+
+• It does not compute fairness metrics from predictions or data.
+
+• It does not reduce or repair bias.
+
+• It does not decide which fairness definition is right.
+
+• It does not judge whether upstream numbers were computed correctly.
+
+• Passing it is not proof that a model is fair, and every report says so.
+
+GUIDING PRINCIPLES
+
+• principle_same_input_same_answer - the same files give byte-for-byte the same report everywhere.
+
+• principle_fail_closed - anything required and not supplied is a failure, never a silent skip.
+
+• principle_exact_arithmetic - gaps are computed on the decimal digits as written, so a gap equal to the limit is never pushed over it by binary rounding.
+
+• principle_gap_only - the tool builds only what the existing tools read do not do.
+
+PRIOR-ART RECORD
+
+Prior art means existing work that already does a job.
+
+The recheck was made on 2026-12-24 under The No-Reinvention Commandment.
+
+Searches run in the recheck:
+
+• fairness gate tool policy file require multiple fairness metrics pass fail command line per-slice metrics JSON.
+
+• open source fairness gate demographic parity and equal opportunity together deployment pipeline missing metric fails.
+
+• github fairness audit completeness check required protected attributes and metrics conflicting definitions.
+
+• model validation policy-as-code bias metrics required slices minimum group size gate tool.
+
+• fairgov PyPI fairness policy YAML release gate.
+
+• VerifyML model card fairness tests pass fail, precomputed metrics by group.
+
+• Three GitHub repository searches: fairness gate, fairness policy check slices, and fairness lens.
+
+Pages and sources actually opened:
+
+• https://github.com/Super-AI-Safety/fairgov and its README page, and a copy of its source code, including src/fairgov/policy.py, src/fairgov/cli.py, and examples/lending/policy.yaml.
+
+• The Python Package Index record of fairpipe 0.12.0 and a copy of the source of https://github.com/SvrusIO/fAIr, including its validate command.
+
+• https://github.com/NandhaKishorM/laya/blob/main/docs/evals.md.
+
+• The package and repository records of VerifyML.
+
+• The web page https://pypi.org/project/fairpipe/ failed to load, so the package index data record was read instead.
+
+What was found:
+
+• fairgov is Apache-2.0. Its history showed one commit dated 2026-12-17 and no stars, so it is very young. It computes metrics itself from a file of single decisions, gates each rule in a policy file, and has a minimum group size. It does not read already computed values. A rule whose attribute was not audited, or whose metric is unavailable, is marked not evaluated, and the blocking test ignores that mark, so the run passes with warnings. No list of policies by model class was seen.
+
+• fairpipe 0.12.0 is Apache-2.0, uploaded 2026-10-06. Its validate command computes metrics from a file and gates one named metric at one threshold.
+
+• laya-evals gates per-slice metrics from its own saved reports and fails on a missing slice or metric. It is an evaluation harness for language systems, not a fairness tool, and no way to feed it other programs' numbers is documented. Its licence was not checked.
+
+• VerifyML is Apache-2.0, with its last release and last change in February 2022. It computes its own tests, and it is not counted as current.
+
+• Fairlearn, Aequitas, AI Fairness 360, AI Verify, and Giskard were read in the two earlier research passes: they compute or audit, and none described a completeness gate. TensorFlow Fairness Indicators was seen only in summaries and is UNVERIFIED.
+
+Verdict: PARTIAL.
+
+The named gap, in one sentence: none of the tools read checks an already computed metrics-per-slice file, from any source, against a per-model-class policy of required fairness metrics and slices, and fails closed when any required item is absent.
+
+The part of this tool that gates a limit on each metric overlaps fairgov and fairpipe, and it is kept only because a completeness gate without limits could not report a lens conflict.
+
+Confidence is medium, because searches can miss a tool.

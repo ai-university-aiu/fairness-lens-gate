@@ -1,0 +1,45 @@
+5_Refinement_v1.txt
+
+Repository: fairness-lens-gate - Version 1 - 2026-12-24
+
+REFINEMENT
+
+TEST METHOD
+
+Test-driven development writes a failing test first and then the code that makes it pass.
+
+The London School tests a part by itself, with stand-ins that record how they were called.
+
+The Chicago School tests real parts together and checks the result.
+
+Both are required.
+
+PLANNED TESTS
+
+• London School: command_line with a fake in-memory storage, checking what is read and written and in what order.
+
+• Chicago School: the gate with real files, one test for each gate and each error.
+
+• Property tests, which try many generated inputs: adding one constant to every value changes no outcome; input order does not change the report; removing any required value makes the gate fail.
+
+• Conformance cases: fixed inputs with exact expected reports and exit codes, using made-up data only.
+
+• Emulator tests for the cloud forms, run only when asked for.
+
+EDGE CASES
+
+• A gap exactly equal to the limit, such as 0.55 minus 0.50 against 0.05.
+
+• A slice with zero members.
+
+• Exponent form numbers.
+
+• A model class that is not in the policy.
+
+• A repeated key spelled with an escape.
+
+• Negative metric values.
+
+GATE FOR THIS PHASE
+
+All tests pass, the static analysis tool clippy gives no warnings, and every code line carries an English Readable Code comment.

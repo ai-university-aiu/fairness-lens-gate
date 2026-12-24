@@ -1,0 +1,19 @@
+6_Completion_v1.txt
+
+Repository: fairness-lens-gate - Version 1 - 2026-12-24
+
+COMPLETION
+
+Nothing is built yet.
+
+No code has been written, no test has been run, and no platform has been tried.
+
+WHAT DONE MEANS FOR VERSION 0.1.0
+
+• The check and explain commands work as the Specification describes.
+
+• Tests of both schools, property tests, and conformance cases pass.
+
+• The cloud forms are tried against local emulators, or are reported as not tried.
+
+• This document is replaced with measured results.
