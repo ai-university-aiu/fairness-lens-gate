@@ -1,0 +1,41 @@
+{
+ "schema_version": 1,
+ "tool": "fairness_lens_gate",
+ "tool_version": "0.1.0",
+ "model_class": "credit_decision",
+ "outcome": "passed",
+ "notice": "Passing this gate is not proof that a model is fair. It only checks that the required numbers were supplied and are within the limits the policy names; it does not check how they were computed.",
+ "summary": {
+  "missing_slices": 0,
+  "undersized_slices": 0,
+  "missing_values": 0,
+  "exceeded_gaps": 0,
+  "conflicts": 0
+ },
+ "missing_slices": [],
+ "undersized_slices": [],
+ "missing_values": [],
+ "lenses": [
+  {
+   "group": "group",
+   "metric": "selection_rate",
+   "outcome": "passed",
+   "gap": "0.05",
+   "maximum_gap": "0.05",
+   "lowest_slice": "group_b",
+   "highest_slice": "group_a"
+  },
+  {
+   "group": "group",
+   "metric": "true_positive_rate",
+   "outcome": "passed",
+   "gap": "0",
+   "maximum_gap": "0.05",
+   "lowest_slice": "group_a",
+   "highest_slice": "group_a"
+  }
+ ],
+ "conflicts": [],
+ "unlisted_slices": [],
+ "unlisted_metrics": []
+}

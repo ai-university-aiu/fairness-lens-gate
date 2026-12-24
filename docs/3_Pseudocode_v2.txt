@@ -1,0 +1,135 @@
+3_Pseudocode_v2.txt
+
+Repository: fairness-lens-gate - Version 2 - 2026-12-24
+
+PSEUDOCODE
+
+Changed in this version: the output check and the cleaning of error messages were added.
+
+This document gives the algorithm of every command and gate of fairness_lens_gate in English Readable Code (ERC), a formal notation of structured English sentences that can be translated mechanically into code.
+
+It is a stand-alone specification, so it carries no Purpose clauses. Every function name begins with the name of the module that owns it.
+
+THE COMMAND DISPATCHER
+
+Define a function called command_line_execute with parameters arguments and storage that performs the following operations:
+
+Call the function command_line_parse with parameter arguments and store the result in settings.
+
+If settings is a usage error, then return exit code two to the calling function.
+
+If an output location is given and is equal to the policy location or the metrics location, then return exit code two to the calling function.
+
+For every failure below, replace each control character of the failure message with a space before printing it.
+
+Call the function storage_adapter_read_bytes with parameter policy_location and store the result in policy_bytes, returning exit code three on failure.
+
+Call the function storage_adapter_read_bytes with parameter metrics_location and store the result in metrics_bytes, returning exit code three on failure.
+
+Call the function policy_load with parameter policy_bytes and store the result in policy, returning exit code two on failure.
+
+Call the function slice_metrics_load with parameter metrics_bytes and store the result in metrics, returning exit code two on failure.
+
+If the model class of metrics is not a key of the model classes of policy, then return exit code two to the calling function.
+
+Call the function gate_evaluation_evaluate with parameters the chosen class policy and metrics and store the result in report.
+
+If the command name is equal to check, then call the function report_writer_to_json with parameter report and store the result in output_text.
+
+Otherwise, call the function report_writer_to_text with parameter report and store the result in output_text.
+
+Write output_text to the output location or to standard output, returning exit code three on failure.
+
+If the outcome of report is equal to passed, then return exit code zero to the calling function.
+
+Otherwise, return exit code one to the calling function.
+
+End the function definition.
+
+READING THE DOCUMENTS
+
+Define a function called strict_json_parse with parameter bytes that performs the following operations:
+
+If the length of bytes is greater than maximum_file_bytes, then return a schema error to the calling function.
+
+Parse the whole document, keeping one set of decoded keys for every object.
+
+If a key is already in the set of its own object or the document is malformed, then return a schema error to the calling function.
+
+Return the parsed value to the calling function.
+
+End the function definition.
+
+Define a function called decimal_number_parse with parameter text that performs the following operations:
+
+Separate text into sign, whole digits, fraction digits, and power of ten.
+
+Shift the digits by the power of ten.
+
+If more than eighteen fraction digits remain after removing trailing zeros, or the magnitude exceeds one trillion, then return a schema error to the calling function.
+
+Return the whole number of units of one quintillionth to the calling function.
+
+End the function definition.
+
+Define a function called policy_load with parameter bytes that performs the following operations:
+
+Call the function strict_json_parse with parameter bytes and store the result in document.
+
+Refuse any unknown field, wrong type, wrong schema_version, empty or control-character name, or repeated slice group, slice, or metric.
+
+Refuse a model class with fewer than two required metrics, no slice group, a slice group of fewer than two slices, a minimum_slice_size below one, or a negative maximum_gap.
+
+Return the checked policy to the calling function.
+
+End the function definition.
+
+Define a function called slice_metrics_load with parameter bytes that performs the following operations:
+
+Call the function strict_json_parse with parameter bytes and store the result in document.
+
+Refuse any unknown field, wrong type, wrong schema_version, repeated slice, repeated pair of slice and metric, or value for a slice that is not listed in slices.
+
+Return the checked metrics to the calling function.
+
+End the function definition.
+
+THE GATE
+
+Define a function called gate_evaluation_evaluate with parameters class_policy and metrics that performs the following operations:
+
+Create empty lists called missing_slices, undersized_slices, missing_values, lenses, and conflicts.
+
+For each slice group in class_policy, sorted by name, perform the following operations:
+
+For each slice in the group, sorted by name, perform the following operations:
+
+If the slice is not in the supplied slices, then add it to missing_slices.
+
+Else if its size is less than minimum_slice_size, then add it to undersized_slices.
+
+If the slice is supplied, then add to missing_values every required metric that has no value for it.
+
+End the loop.
+
+For each required metric, sorted by name, perform the following operations:
+
+If any slice of the group is missing, undersized, or lacks a value for the metric, then add an incomplete lens with no gap to lenses.
+
+Otherwise, set gap to the highest value minus the lowest value, and add a passed lens if gap is at most maximum_gap and a failed lens if it is not.
+
+End the loop.
+
+If the group has at least one passed lens and at least one failed lens, then add a conflict naming both lists to conflicts.
+
+End the loop.
+
+Collect the supplied slices and metrics that the class policy does not name.
+
+If missing_slices, undersized_slices, and missing_values are empty and every lens passed, then set outcome to passed.
+
+Otherwise, set outcome to failed.
+
+Return the report to the calling function.
+
+End the function definition.

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fairness_lens_gate policy file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_classes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "model_classes": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "minimum_slice_size",
+          "slice_groups",
+          "required_metrics"
+        ],
+        "properties": {
+          "minimum_slice_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slice_groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "slices"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "slices": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "minItems": 2,
+                  "maxItems": 1000,
+                  "uniqueItems": true
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "required_metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "metric",
+                "maximum_gap"
+              ],
+              "properties": {
+                "metric": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "maximum_gap": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                }
+              }
+            },
+            "minItems": 2,
+            "maxItems": 100
+          }
+        }
+      }
+    }
+  }
+}

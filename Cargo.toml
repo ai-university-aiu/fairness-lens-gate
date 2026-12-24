@@ -1,0 +1,30 @@
+[package]
+name = "fairness_lens_gate"
+version = "0.1.0"
+edition = "2024"
+description = "Fails when a required fairness measure or group is missing from supplied numbers, over its limit, or when two measures disagree."
+license = "Apache-2.0"
+repository = "https://github.com/ai-university-aiu/fairness-lens-gate"
+
+[lib]
+name = "fairness_lens_gate"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fairness_lens_gate"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+futures = { version = "0.3", default-features = false, features = ["std"], optional = true }
+object_store = { version = "0.13", default-features = false, optional = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["arbitrary_precision"] }
+tokio = { version = "1", features = ["rt"], optional = true }
+
+[dev-dependencies]
+jsonschema = { version = "0.67", default-features = false }
+proptest = "1.12"
+
+[features]
+cloud_storage = ["dep:object_store", "dep:tokio", "dep:futures", "object_store/aws", "object_store/gcp", "object_store/azure"]
